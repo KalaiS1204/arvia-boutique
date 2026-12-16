@@ -38,31 +38,54 @@ export default function App() {
 
         <Route
           path="/shop"
-          element={<Shop searchTerm={searchTerm} />}
+          element={<Shop key="shop-all" searchTerm={searchTerm} />}
         />
 
         <Route
           path="/category/sarees"
-          element={<Shop searchTerm={searchTerm} initialCategory="Sarees" />}
+          element={
+            <Shop
+              key="sarees"
+              searchTerm={searchTerm}
+              initialCategory="Sarees"
+            />
+          }
         />
 
         <Route
           path="/category/kurta-sets"
-          element={<Shop searchTerm={searchTerm} initialCategory="Kurta Sets" />}
+          element={
+            <Shop
+              key="kurta-sets"
+              searchTerm={searchTerm}
+              initialCategory="Kurta Sets"
+            />
+          }
         />
 
         <Route
           path="/category/co-ord-sets"
-          element={<Shop searchTerm={searchTerm} initialCategory="Co-ord Sets" />}
+          element={
+            <Shop
+              key="co-ord-sets"
+              searchTerm={searchTerm}
+              initialCategory="Co-ord Sets"
+            />
+          }
         />
 
         <Route
           path="/category/bags"
-          element={<Shop searchTerm={searchTerm} initialCategory="Bags & Accessories" />}
+          element={
+            <Shop
+              key="bags"
+              searchTerm={searchTerm}
+              initialCategory="Bags & Accessories"
+            />
+          }
         />
 
         <Route path="/about" element={<About />} />
-
         <Route path="/contact" element={<Contact />} />
 
         <Route

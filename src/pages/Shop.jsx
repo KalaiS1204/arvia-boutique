@@ -1,5 +1,5 @@
 
-import { useMemo, useState } from "react";
+import { useMemo, useState, useEffect } from "react";
 import { Search } from "lucide-react";
 
 import { products, categories } from "../data/products.js";
@@ -9,6 +9,12 @@ import SectionTitle from "../components/SectionTitle.jsx";
 export default function Shop({ searchTerm = "", initialCategory = "All" }) {
   const [category, setCategory] = useState(initialCategory);
   const [localSearch, setLocalSearch] = useState("");
+
+  // Update category whenever the URL changes
+  useEffect(() => {
+    setCategory(initialCategory);
+    setLocalSearch("");
+  }, [initialCategory]);
 
   const q = (localSearch || searchTerm).trim().toLowerCase();
 
@@ -68,6 +74,7 @@ export default function Shop({ searchTerm = "", initialCategory = "All" }) {
         <div className="no-results">
           <h3>No products found</h3>
           <p>Try another product name or choose a different category.</p>
+
           <button
             onClick={() => {
               setLocalSearch("");
