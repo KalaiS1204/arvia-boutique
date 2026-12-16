@@ -1,0 +1,1 @@
+For products 09-14, place original photos here (e.g. product-09-1.jpg) and update only src/data/products.js.
