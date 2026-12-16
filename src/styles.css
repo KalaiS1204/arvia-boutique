@@ -1273,24 +1273,31 @@ button {
 }
 
 .about-monogram {
-  width: 100%;
-  max-width: 430px;
+  width: min(82vw, 430px);
   aspect-ratio: 1 / 1;
+  height: auto;
   margin: 0 auto;
   display: flex;
   align-items: center;
   justify-content: center;
   overflow: hidden;
   border-radius: 50%;
-}
-
-
-.about-monogram img {
-  width: 112%;
-  height: 112%;
-  object-fit: contain;
-  object-position: center;
-  display: block;
   flex-shrink: 0;
 }
 
+.about-monogram img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  display: block;
+}
+@media (max-width: 600px) {
+  .about-monogram {
+    width: 78vw;
+    max-width: 340px;
+    aspect-ratio: 1 / 1;
+    height: auto;
+    flex-shrink: 0;
+  }
+}
