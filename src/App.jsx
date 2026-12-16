@@ -10,6 +10,7 @@ import Home from "./pages/Home.jsx";
 import Shop from "./pages/Shop.jsx";
 import About from "./pages/About.jsx";
 import Contact from "./pages/Contact.jsx";
+import ProductDetails from "./pages/ProductDetails.jsx";
 
 function ScrollToTop() {
   const { pathname } = useLocation();
@@ -44,46 +45,32 @@ export default function App() {
         <Route
           path="/category/sarees"
           element={
-            <Shop
-              key="sarees"
-              searchTerm={searchTerm}
-              initialCategory="Sarees"
-            />
+            <Shop key="sarees" searchTerm={searchTerm} initialCategory="Sarees" />
           }
         />
 
         <Route
           path="/category/kurta-sets"
           element={
-            <Shop
-              key="kurta-sets"
-              searchTerm={searchTerm}
-              initialCategory="Kurta Sets"
-            />
+            <Shop key="kurta-sets" searchTerm={searchTerm} initialCategory="Kurta Sets" />
           }
         />
 
         <Route
           path="/category/co-ord-sets"
           element={
-            <Shop
-              key="co-ord-sets"
-              searchTerm={searchTerm}
-              initialCategory="Co-ord Sets"
-            />
+            <Shop key="co-ord-sets" searchTerm={searchTerm} initialCategory="Co-ord Sets" />
           }
         />
 
         <Route
           path="/category/bags"
           element={
-            <Shop
-              key="bags"
-              searchTerm={searchTerm}
-              initialCategory="Bags & Accessories"
-            />
+            <Shop key="bags" searchTerm={searchTerm} initialCategory="Bags & Accessories" />
           }
         />
+
+        <Route path="/product/:id" element={<ProductDetails />} />
 
         <Route path="/about" element={<About />} />
         <Route path="/contact" element={<Contact />} />
